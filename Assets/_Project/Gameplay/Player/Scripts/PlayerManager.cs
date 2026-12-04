@@ -157,6 +157,14 @@ namespace SG {
         // внутри которых начинается, поэтому предмет терялся, если подойти к нему вплотную.
         public void CheckForInteractableObject()
         {
+            // Во время сюжетного диалога или разговора управление выключено — подсказку не показываем
+            if (!inputHandler.enabled)
+            {
+                if (interactableUIGameObject != null)
+                    interactableUIGameObject.SetActive(false);
+                return;
+            }
+
             Vector3 checkPosition = transform.position + Vector3.up * interactCheckHeight + transform.forward * interactCheckForward;
             Collider[] colliders = Physics.OverlapSphere(checkPosition, interactCheckRadius, cameraHandler.ignoreLayers, QueryTriggerInteraction.Collide);
 

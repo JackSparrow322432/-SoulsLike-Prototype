@@ -8,7 +8,8 @@ using Yarn.Unity;
 namespace SG {
     // Серафима: окно диалога в стиле экшен-RPG.
     // Слева портрет в рамке, рядом имя заглавными буквами с тонкой линией, под ним реплика
-    // на тёмной полосе, которая растворяется вправо. Только реплики, без выбора ответов.
+    // на тёмной полосе, которая растворяется вправо. Варианты ответа (если showChoices) — такие же полосы
+    // под репликой, выбранный отмечен ромбом. Без showChoices выбора нет: берётся первый доступный вариант.
     // Сюжет: реплика ждёт ЛКМ / Пробел / Enter (первое нажатие — дописать текст сразу).
     // Боевые реплики (autoAdvance): сами исчезают через autoAdvanceDelay секунд.
     // UI строится в Awake, в сцене нужен только этот компонент (ссылки на шрифты — по желанию).
@@ -23,8 +24,10 @@ namespace SG {
         }
 
         [Header("Режим")]
-        [Tooltip("Боевые реплики: строка исчезает сама, без нажатий")]
+        [Tooltip("Боевые реплики: строка исчезает сама, ответов нет")]
         public bool autoAdvance;
+        [Tooltip("Показывать варианты ответа. Выключено — только реплики (выбирается первый доступный вариант)")]
+        public bool showChoices;
         public float autoAdvanceDelay = 1.6f;
         [Tooltip("Букв в секунду (0 — сразу весь текст)")]
         public float lettersPerSecond = 45f;
@@ -38,6 +41,7 @@ namespace SG {
         public Vector2 position = new Vector2(40f, 90f);
         public int sortingOrder = 60;
         public Color textColor = new Color(0.92f, 0.90f, 0.86f);
+        public Color dimTextColor = new Color(0.62f, 0.60f, 0.58f);
         public Color bandColor = new Color(0.02f, 0.02f, 0.03f, 0.82f);
 
         [Header("Портреты (по имени из .yarn)")]
@@ -57,10 +61,20 @@ namespace SG {
         Image portraitImage = null!, portraitFrame = null!, portraitBack = null!, accentDiamond = null!;
         Text portraitInitial = null!, nameText = null!, bodyText = null!, continueMarker = null!;
         Image nameLine = null!;
+        RectTransform optionsRoot = null!;
+        readonly List<OptionRow> rows = new List<OptionRow>();
         static Sprite? gradientSprite;
 
         float targetAlpha;
         float slide;
+
+        class OptionRow
+        {
+            public RectTransform rect = null!;
+            public Image band = null!;
+            public Text marker = null!;
+            public Text label = null!;
+        }
 
         // ---------- Построение UI ----------
 
@@ -166,12 +180,42 @@ namespace SG {
             continueMarker.rectTransform.anchoredPosition = new Vector2(BandWidth - 180f, 22f);
             continueMarker.enabled = false;
 
+            // Контейнер вариантов ответа — под полосой
+            optionsRoot = NewRect("Options", root);
+            optionsRoot.anchorMin = optionsRoot.anchorMax = new Vector2(0f, 0f);
+            optionsRoot.pivot = new Vector2(0f, 1f);
+            optionsRoot.anchoredPosition = new Vector2(TextLeft - 30f, -10f);
+            optionsRoot.sizeDelta = new Vector2(BandWidth - TextLeft, 0f);
+        }
+
+        OptionRow CreateRow(int index)
+        {
+            var row = new OptionRow();
+            row.rect = NewRect($"Option {index + 1}", optionsRoot);
+            row.rect.anchorMin = row.rect.anchorMax = new Vector2(0f, 1f);
+            row.rect.pivot = new Vector2(0f, 1f);
+            row.rect.sizeDelta = new Vector2(BandWidth - TextLeft + 30f, 46f);
+            row.rect.anchoredPosition = new Vector2(0f, -index * 52f);
+
+            row.band = NewImage("Band", row.rect, GradientSprite(), bandColor);
+            Stretch(row.band.rectTransform, Vector2.zero, Vector2.zero);
+
+            row.marker = NewText("Marker", row.rect, textFont!, 20, Color.white, TextAnchor.MiddleCenter);
+            row.marker.text = "◆";
+            row.marker.rectTransform.anchorMin = row.marker.rectTransform.anchorMax = new Vector2(0f, 0.5f);
+            row.marker.rectTransform.sizeDelta = new Vector2(30f, 30f);
+            row.marker.rectTransform.anchoredPosition = new Vector2(18f, 0f);
+
+            row.label = NewText("Label", row.rect, textFont!, textSize - 1, textColor, TextAnchor.MiddleLeft);
+            Stretch(row.label.rectTransform, new Vector2(40f, 0f), new Vector2(-10f, 0f));
+            return row;
         }
 
         // ---------- Yarn ----------
 
         public override YarnTask OnDialogueStartedAsync()
         {
+            ClearOptions();
             nameText.text = "";
             bodyText.text = "";
             return YarnTask.CompletedTask;
@@ -185,6 +229,7 @@ namespace SG {
 
         public override async YarnTask RunLineAsync(LocalizedLine line, LineCancellationToken token)
         {
+            ClearOptions();
             Show();
             SetSpeaker(line.CharacterName);
 
@@ -192,7 +237,7 @@ namespace SG {
             continueMarker.enabled = false;
 
             // Печать по буквам; нажатие или «поторопись» от раннера — сразу весь текст
-            await YarnTask.Yield(); // нажатие, пролиставшее прошлую строку, не должно пролистать новую
+            await YarnTask.Yield(); // нажатие, выбравшее ответ или пролиставшее прошлую строку, не должно пролистать новую
             if (lettersPerSecond > 0f)
             {
                 float shown = 0f;
@@ -225,14 +270,79 @@ namespace SG {
             continueMarker.enabled = false;
         }
 
-        // Выбора ответов нет: если в .yarn всё же встретятся варианты, берётся первый доступный.
-        public override YarnTask<DialogueOption?> RunOptionsAsync(DialogueOption[] dialogueOptions, LineCancellationToken token)
+        public override async YarnTask<DialogueOption?> RunOptionsAsync(DialogueOption[] dialogueOptions, LineCancellationToken token)
         {
+            var available = new List<DialogueOption>();
             foreach (DialogueOption option in dialogueOptions)
                 if (option.IsAvailable)
-                    return YarnTask.FromResult<DialogueOption?>(option);
-            return YarnTask.FromResult<DialogueOption?>(null);
+                    available.Add(option);
+            if (available.Count == 0)
+                return null;
+
+            // Без выбора: сразу первый доступный вариант
+            if (autoAdvance || !showChoices)
+                return available[0];
+
+            Show();
+            continueMarker.enabled = false;
+            ClearOptions();
+            for (int i = 0; i < available.Count; i++)
+            {
+                if (rows.Count <= i)
+                    rows.Add(CreateRow(i));
+                rows[i].rect.gameObject.SetActive(true);
+                rows[i].label.text = available[i].Line.TextWithoutCharacterName.Text;
+            }
+
+            int selected = 0;
+            Vector2 lastMouse = Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
+            await YarnTask.Yield();
+
+            while (!token.NextContentToken.IsCancellationRequested)
+            {
+                Keyboard? kb = Keyboard.current;
+                Mouse? mouse = Mouse.current;
+
+                if (kb != null)
+                {
+                    if (kb.downArrowKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame)
+                        selected = (selected + 1) % available.Count;
+                    if (kb.upArrowKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame)
+                        selected = (selected - 1 + available.Count) % available.Count;
+                }
+
+                int hovered = -1;
+                if (mouse != null)
+                {
+                    Vector2 mp = mouse.position.ReadValue();
+                    for (int i = 0; i < available.Count; i++)
+                        if (RectTransformUtility.RectangleContainsScreenPoint(rows[i].rect, mp, null))
+                            hovered = i;
+                    if (hovered >= 0 && (mp - lastMouse).sqrMagnitude > 0.5f)
+                        selected = hovered;
+                    lastMouse = mp;
+                }
+
+                for (int i = 0; i < available.Count; i++)
+                    PaintRow(rows[i], i == selected);
+
+                bool confirmKey = kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame);
+                bool confirmClick = mouse != null && mouse.leftButton.wasPressedThisFrame && hovered >= 0;
+                if (confirmClick)
+                    selected = hovered;
+                if (confirmKey || confirmClick)
+                {
+                    ClearOptions();
+                    return available[selected];
+                }
+
+                await YarnTask.Yield();
+            }
+
+            ClearOptions();
+            return null;
         }
+
         // ---------- Показ ----------
 
         void Update()
@@ -265,6 +375,22 @@ namespace SG {
         {
             targetAlpha = 0f;
             continueMarker.enabled = false;
+            ClearOptions();
+        }
+
+        void ClearOptions()
+        {
+            foreach (OptionRow row in rows)
+                row.rect.gameObject.SetActive(false);
+        }
+
+        void PaintRow(OptionRow row, bool selected)
+        {
+            row.marker.enabled = selected;
+            row.label.color = selected ? Color.white : dimTextColor;
+            Color c = bandColor;
+            c.a = selected ? 0.9f : 0.55f;
+            row.band.color = c;
         }
 
         void SetSpeaker(string? characterName)
