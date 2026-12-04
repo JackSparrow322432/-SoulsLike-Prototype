@@ -8,8 +8,9 @@ using Yarn.Unity;
 namespace SG {
     // Серафима: окно диалога в стиле экшен-RPG.
     // Слева портрет в рамке, рядом имя заглавными буквами с тонкой линией, под ним реплика
-    // на тёмной полосе, которая растворяется вправо. Варианты ответа (если showChoices) — такие же полосы
-    // под репликой, выбранный отмечен ромбом. Без showChoices выбора нет: берётся первый доступный вариант.
+    // на тёмной полосе, которая растворяется вправо. Варианты ответа (если showChoices) — список посередине
+    // экрана, как в Skyrim: строки по центру, выбранная светлая с подсветкой, остальные приглушены.
+    // Без showChoices выбора нет: берётся первый доступный вариант.
     // Сюжет: реплика ждёт ЛКМ / Пробел / Enter (первое нажатие — дописать текст сразу).
     // Боевые реплики (autoAdvance): сами исчезают через autoAdvanceDelay секунд.
     // UI строится в Awake, в сцене нужен только этот компонент (ссылки на шрифты — по желанию).
@@ -55,6 +56,10 @@ namespace SG {
         const float BandHeight = 150f;
         const float PortraitSize = 150f;
         const float TextLeft = PortraitSize + 34f;
+        const float OptionsWidth = 900f;
+        const float OptionHeight = 50f;
+        const float OptionsPadding = 14f;
+        const float OptionsCenterY = -170f;
 
         RectTransform root = null!;
         CanvasGroup group = null!;
@@ -62,6 +67,9 @@ namespace SG {
         Text portraitInitial = null!, nameText = null!, bodyText = null!, continueMarker = null!;
         Image nameLine = null!;
         RectTransform optionsRoot = null!;
+        RectTransform optionsPanel = null!;
+        Image optionsBack = null!;
+        static Sprite? centerFadeSprite;
         readonly List<OptionRow> rows = new List<OptionRow>();
         static Sprite? gradientSprite;
 
@@ -73,6 +81,7 @@ namespace SG {
             public RectTransform rect = null!;
             public Image band = null!;
             public Text marker = null!;
+            public Text? markerRight;
             public Text label = null!;
         }
 
@@ -180,34 +189,57 @@ namespace SG {
             continueMarker.rectTransform.anchoredPosition = new Vector2(BandWidth - 180f, 22f);
             continueMarker.enabled = false;
 
-            // Контейнер вариантов ответа — под полосой
-            optionsRoot = NewRect("Options", root);
-            optionsRoot.anchorMin = optionsRoot.anchorMax = new Vector2(0f, 0f);
-            optionsRoot.pivot = new Vector2(0f, 1f);
-            optionsRoot.anchoredPosition = new Vector2(TextLeft - 30f, -10f);
-            optionsRoot.sizeDelta = new Vector2(BandWidth - TextLeft, 0f);
+            // Варианты ответа — посередине экрана: тёмная подложка и тонкие линии сверху и снизу,
+            // растворяющиеся к краям
+            optionsPanel = NewRect("Options Panel", canvasGo.transform);
+            optionsPanel.anchorMin = optionsPanel.anchorMax = new Vector2(0.5f, 0.5f);
+            optionsPanel.pivot = new Vector2(0.5f, 0.5f);
+            optionsPanel.anchoredPosition = new Vector2(0f, OptionsCenterY);
+            optionsPanel.sizeDelta = new Vector2(OptionsWidth, 100f);
+
+            optionsBack = NewImage("Back", optionsPanel, CenterFadeSprite(), new Color(0f, 0f, 0f, 0.72f));
+            Stretch(optionsBack.rectTransform, Vector2.zero, Vector2.zero);
+
+            Image lineTop = NewImage("Line Top", optionsPanel, CenterFadeSprite(), new Color(1f, 1f, 1f, 0.45f));
+            lineTop.rectTransform.anchorMin = new Vector2(0f, 1f);
+            lineTop.rectTransform.anchorMax = new Vector2(1f, 1f);
+            lineTop.rectTransform.offsetMin = new Vector2(0f, -1f);
+            lineTop.rectTransform.offsetMax = new Vector2(0f, 1f);
+            Image lineBottom = NewImage("Line Bottom", optionsPanel, CenterFadeSprite(), new Color(1f, 1f, 1f, 0.45f));
+            lineBottom.rectTransform.anchorMin = new Vector2(0f, 0f);
+            lineBottom.rectTransform.anchorMax = new Vector2(1f, 0f);
+            lineBottom.rectTransform.offsetMin = new Vector2(0f, -1f);
+            lineBottom.rectTransform.offsetMax = new Vector2(0f, 1f);
+
+            optionsRoot = NewRect("Options", optionsPanel);
+            optionsRoot.anchorMin = optionsRoot.anchorMax = new Vector2(0.5f, 1f);
+            optionsRoot.pivot = new Vector2(0.5f, 1f);
+            optionsRoot.anchoredPosition = new Vector2(0f, -OptionsPadding);
+            optionsRoot.sizeDelta = new Vector2(OptionsWidth, 0f);
+            optionsPanel.gameObject.SetActive(false);
         }
 
         OptionRow CreateRow(int index)
         {
             var row = new OptionRow();
             row.rect = NewRect($"Option {index + 1}", optionsRoot);
-            row.rect.anchorMin = row.rect.anchorMax = new Vector2(0f, 1f);
-            row.rect.pivot = new Vector2(0f, 1f);
-            row.rect.sizeDelta = new Vector2(BandWidth - TextLeft + 30f, 46f);
-            row.rect.anchoredPosition = new Vector2(0f, -index * 52f);
+            row.rect.anchorMin = row.rect.anchorMax = new Vector2(0.5f, 1f);
+            row.rect.pivot = new Vector2(0.5f, 1f);
+            row.rect.sizeDelta = new Vector2(OptionsWidth, OptionHeight);
+            row.rect.anchoredPosition = new Vector2(0f, -index * OptionHeight);
 
-            row.band = NewImage("Band", row.rect, GradientSprite(), bandColor);
-            Stretch(row.band.rectTransform, Vector2.zero, Vector2.zero);
+            // Подсветка выбранной строки — светлая полоса, растворяющаяся к краям
+            row.band = NewImage("Highlight", row.rect, CenterFadeSprite(), Color.white);
+            Stretch(row.band.rectTransform, new Vector2(60f, 3f), new Vector2(-60f, -3f));
 
-            row.marker = NewText("Marker", row.rect, textFont!, 20, Color.white, TextAnchor.MiddleCenter);
+            row.marker = NewText("Marker", row.rect, textFont!, 16, Color.white, TextAnchor.MiddleCenter);
             row.marker.text = "◆";
-            row.marker.rectTransform.anchorMin = row.marker.rectTransform.anchorMax = new Vector2(0f, 0.5f);
+            row.marker.rectTransform.anchorMin = row.marker.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             row.marker.rectTransform.sizeDelta = new Vector2(30f, 30f);
-            row.marker.rectTransform.anchoredPosition = new Vector2(18f, 0f);
 
-            row.label = NewText("Label", row.rect, textFont!, textSize - 1, textColor, TextAnchor.MiddleLeft);
-            Stretch(row.label.rectTransform, new Vector2(40f, 0f), new Vector2(-10f, 0f));
+            row.label = NewText("Label", row.rect, textFont!, textSize, textColor, TextAnchor.MiddleCenter);
+            row.label.horizontalOverflow = HorizontalWrapMode.Overflow;
+            Stretch(row.label.rectTransform, new Vector2(20f, 0f), new Vector2(-20f, 0f));
             return row;
         }
 
@@ -293,6 +325,8 @@ namespace SG {
                 rows[i].rect.gameObject.SetActive(true);
                 rows[i].label.text = available[i].Line.TextWithoutCharacterName.Text;
             }
+            optionsPanel.sizeDelta = new Vector2(OptionsWidth, available.Count * OptionHeight + OptionsPadding * 2f);
+            optionsPanel.gameObject.SetActive(true);
 
             int selected = 0;
             Vector2 lastMouse = Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
@@ -382,15 +416,32 @@ namespace SG {
         {
             foreach (OptionRow row in rows)
                 row.rect.gameObject.SetActive(false);
+            if (optionsPanel != null)
+                optionsPanel.gameObject.SetActive(false);
         }
 
         void PaintRow(OptionRow row, bool selected)
         {
-            row.marker.enabled = selected;
             row.label.color = selected ? Color.white : dimTextColor;
-            Color c = bandColor;
-            c.a = selected ? 0.9f : 0.55f;
-            row.band.color = c;
+            row.band.color = new Color(1f, 1f, 1f, selected ? 0.1f : 0f);
+
+            // Ромбы по бокам выбранной строки, вплотную к тексту
+            row.marker.enabled = false;
+            if (selected)
+            {
+                float half = Mathf.Min(row.label.preferredWidth, OptionsWidth - 80f) * 0.5f + 26f;
+                row.marker.enabled = true;
+                row.marker.text = "◆";
+                row.marker.rectTransform.anchoredPosition = new Vector2(-half, 0f);
+                if (row.markerRight == null)
+                {
+                    row.markerRight = Instantiate(row.marker, row.rect);
+                    row.markerRight.name = "Marker Right";
+                }
+                row.markerRight.rectTransform.anchoredPosition = new Vector2(half, 0f);
+            }
+            if (row.markerRight != null)
+                row.markerRight.enabled = selected;
         }
 
         void SetSpeaker(string? characterName)
@@ -466,6 +517,30 @@ namespace SG {
             rt.anchorMax = Vector2.one;
             rt.offsetMin = offsetMin;
             rt.offsetMax = offsetMax;
+        }
+
+        // Градиент к краям: прозрачный по бокам, плотный в середине (подложка и линии вариантов ответа)
+        static Sprite CenterFadeSprite()
+        {
+            if (centerFadeSprite != null)
+                return centerFadeSprite;
+
+            const int width = 256;
+            var tex = new Texture2D(width, 1, TextureFormat.RGBA32, false)
+            {
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear,
+                name = "Seraphima Dialogue Center Fade"
+            };
+            for (int x = 0; x < width; x++)
+            {
+                float t = Mathf.Abs(x / (width - 1f) * 2f - 1f); // 0 в центре, 1 по краям
+                float a = t < 0.45f ? 1f : Mathf.Pow(1f - (t - 0.45f) / 0.55f, 1.5f);
+                tex.SetPixel(x, 0, new Color(1f, 1f, 1f, a));
+            }
+            tex.Apply();
+            centerFadeSprite = Sprite.Create(tex, new Rect(0, 0, width, 1), new Vector2(0.5f, 0.5f));
+            return centerFadeSprite;
         }
 
         // Горизонтальный градиент: непрозрачный слева, прозрачный справа
