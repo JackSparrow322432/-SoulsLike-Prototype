@@ -92,14 +92,6 @@ namespace SG {
             // ---------- Общий объект ----------
             GameObject systems = new GameObject(SystemsName);
 
-            SeraphimaDebugHUD hud = systems.AddComponent<SeraphimaDebugHUD>();
-            Set(hud, "aiden", player.characterStatsManager);
-            Set(hud, "energy", energy);
-            Set(hud, "brain", brain);
-            Set(hud, "style", style);
-            Set(hud, "relationship", relationship);
-            Set(hud, "commander", commander);
-
             // Враги обучения: появятся по команде <<start_combat_tutorial>>
             GameObject tutorialEnemies = new GameObject("Seraphima Tutorial Enemies");
             tutorialEnemies.transform.SetParent(systems.transform, false);

@@ -119,6 +119,63 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &9622830
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9622831}
+  - component: {fileID: 9622832}
+  m_Layer: 0
+  m_Name: "Quest: \u041C\u0435\u0447 \u043D\u0430 \u043A\u0440\u0443\u0433\u0435"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9622831
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9622830}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 624366660}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9622832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9622830}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a3df1a8973734e49b25039d04fd40e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SG.Quest
+  id: sword_on_circle
+  title: "\u041C\u0435\u0447 \u043D\u0430 \u043A\u0440\u0443\u0433\u0435"
+  description: "\u0421\u0435\u0440\u0430\u0444\u0438\u043C\u0430 \u0447\u0443\u0432\u0441\u0442\u0432\u0443\u0435\u0442, \u0447\u0442\u043E \u0441\u044E\u0434\u0430 \u043A\u0442\u043E-\u0442\u043E \u0438\u0434\u0451\u0442. \u041D\u0430 \u0441\u0432\u0435\u0442\u044F\u0449\u0435\u043C\u0441\u044F \u043A\u0440\u0443\u0433\u0435 \u043D\u0435\u043F\u043E\u0434\u0430\u043B\u0451\u043A\u0443 \u043B\u0435\u0436\u0438\u0442 \u043C\u0435\u0447. \u0421 \u043D\u0438\u043C \u0431\u0443\u0434\u0435\u0442 \u0441\u043F\u043E\u043A\u043E\u0439\u043D\u0435\u0435."
+  mainQuest: 1
+  startOnBegin: 0
+  objectives:
+  - id: take_sword
+    text: "\u0412\u043E\u0437\u044C\u043C\u0438\u0442\u0435 \u043C\u0435\u0447 \u0441 \u043C\u0430\u0433\u0438\u0447\u0435\u0441\u043A\u043E\u0433\u043E \u043A\u0440\u0443\u0433\u0430"
+    type: 0
+    key: 
+    target: {fileID: 1435192727}
+    reachRadius: 3
+    requiredCount: 1
 --- !u!1 &11141722
 GameObject:
   m_ObjectHideFlags: 0
@@ -577,17 +634,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b187232ea9f724fcfa8f74e2bca49501, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SG.PlayerManager
---- !u!114 &41717931 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7109298726375602960, guid: 2e7b284a4ad7f4608819bca565e4284d, type: 3}
-  m_PrefabInstance: {fileID: 41717929}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 41717932}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0bd91bd9999c4568a0726741865bd39, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SG.PlayerStatsManager
 --- !u!1 &41717932 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4207700488903229530, guid: 2e7b284a4ad7f4608819bca565e4284d, type: 3}
@@ -1368,77 +1414,6 @@ MonoBehaviour:
   interactableText: {fileID: 2143403149}
   itemText: {fileID: 649737931}
   itemImage: {fileID: 601996100}
---- !u!1 &180708601
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 180708602}
-  - component: {fileID: 180708604}
-  - component: {fileID: 180708603}
-  m_Layer: 0
-  m_Name: Quests
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &180708602
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 180708601}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 676911082}
-  - {fileID: 430072022}
-  - {fileID: 1912542151}
-  m_Father: {fileID: 1152482904}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &180708603
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 180708601}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a948a20e233a7e149ba09babc417b9b1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SG.QuestHUD
-  titleFont: {fileID: 12800000, guid: 114a1cc83dea2424a80e97cfa7c8c2f7, type: 3}
-  textFont: {fileID: 12800000, guid: 04c13e234521e4a57bf16b18b9bde0bc, type: 3}
-  accent: {r: 0.95, g: 0.82, b: 0.45, a: 1}
-  textColor: {r: 0.92, g: 0.9, b: 0.86, a: 1}
-  dimColor: {r: 0.58, g: 0.56, b: 0.53, a: 1}
-  sortingOrder: 50
-  compassWidth: 700
-  compassFov: 200
-  notificationSeconds: 3.5
-  journalKey: 24
---- !u!114 &180708604
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 180708601}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53378be2f99446d4eaa67b7d7fa5bda6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SG.QuestManager
-  quests: []
 --- !u!1 &192466442
 GameObject:
   m_ObjectHideFlags: 0
@@ -1937,6 +1912,39 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 285688288}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &296805018
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 296805019}
+  m_Layer: 0
+  m_Name: Seraphima Tutorial Enemies
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &296805019
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 296805018}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1084128059}
+  - {fileID: 883767732}
+  m_Father: {fileID: 1176887980}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &324082833
 GameObject:
   m_ObjectHideFlags: 0
@@ -2124,108 +2132,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 325710131}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &326387703
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 326387706}
-  - component: {fileID: 326387705}
-  - component: {fileID: 326387704}
-  m_Layer: 0
-  m_Name: Story Dialogue
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &326387704
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 326387703}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bec29c0a230741bdac901dba8da47ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: YarnSpinner.Unity::Yarn.Unity.DialogueRunner
-  yarnProject: {fileID: 7545569452688597077, guid: 9144d3c1106340b4bbc161195b25334d, type: 3}
-  variableStorage: {fileID: 0}
-  lineProvider: {fileID: 0}
-  saliencyStrategy: 0
-  dialoguePresenters:
-  - {fileID: 326387705}
-  verboseLogging: 0
-  autoStart: 0
-  startNode: Start
-  runSelectedOptionAsLine: 0
-  allowOptionFallthrough: 1
-  onNodeStart:
-    m_PersistentCalls:
-      m_Calls: []
-  onNodeComplete:
-    m_PersistentCalls:
-      m_Calls: []
-  onDialogueStart:
-    m_PersistentCalls:
-      m_Calls: []
-  onDialogueComplete:
-    m_PersistentCalls:
-      m_Calls: []
-  onUnhandledCommand:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!114 &326387705
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 326387703}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4fdde894ac62d0a4982bf1fa02addafb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SG.SeraphimaDialoguePresenter
-  autoAdvance: 0
-  autoAdvanceDelay: 1.6
-  lettersPerSecond: 45
-  nameFont: {fileID: 12800000, guid: 114a1cc83dea2424a80e97cfa7c8c2f7, type: 3}
-  textFont: {fileID: 12800000, guid: 04c13e234521e4a57bf16b18b9bde0bc, type: 3}
-  nameSize: 34
-  textSize: 27
-  position: {x: 40, y: 90}
-  sortingOrder: 60
-  textColor: {r: 0.92, g: 0.9, b: 0.86, a: 1}
-  dimTextColor: {r: 0.62, g: 0.6, b: 0.58, a: 1}
-  bandColor: {r: 0.02, g: 0.02, b: 0.03, a: 0.82}
-  portraits:
-  - characterName: "\u0421\u0435\u0440\u0430\u0444\u0438\u043C\u0430"
-    portrait: {fileID: 0}
-    accent: {r: 0.95, g: 0.86, b: 0.58, a: 1}
-  - characterName: "\u042D\u0439\u0434\u0435\u043D"
-    portrait: {fileID: 0}
-    accent: {r: 0.78, g: 0.16, b: 0.16, a: 1}
---- !u!4 &326387706
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 326387703}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1152482904}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &336416580
 GameObject:
   m_ObjectHideFlags: 0
@@ -2869,6 +2775,108 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 344562461}
   m_CullTransparentMesh: 1
+--- !u!1 &349890671
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 349890672}
+  - component: {fileID: 349890674}
+  - component: {fileID: 349890673}
+  m_Layer: 0
+  m_Name: Bark Dialogue
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &349890672
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 349890671}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1176887980}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &349890673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 349890671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bec29c0a230741bdac901dba8da47ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: YarnSpinner.Unity::Yarn.Unity.DialogueRunner
+  yarnProject: {fileID: 7545569452688597077, guid: 9144d3c1106340b4bbc161195b25334d, type: 3}
+  variableStorage: {fileID: 0}
+  lineProvider: {fileID: 0}
+  saliencyStrategy: 0
+  dialoguePresenters:
+  - {fileID: 349890674}
+  verboseLogging: 0
+  autoStart: 0
+  startNode: Start
+  runSelectedOptionAsLine: 0
+  allowOptionFallthrough: 1
+  onNodeStart:
+    m_PersistentCalls:
+      m_Calls: []
+  onNodeComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  onDialogueStart:
+    m_PersistentCalls:
+      m_Calls: []
+  onDialogueComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  onUnhandledCommand:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &349890674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 349890671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fdde894ac62d0a4982bf1fa02addafb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SG.SeraphimaDialoguePresenter
+  autoAdvance: 1
+  autoAdvanceDelay: 1.6
+  lettersPerSecond: 45
+  nameFont: {fileID: 12800000, guid: 114a1cc83dea2424a80e97cfa7c8c2f7, type: 3}
+  textFont: {fileID: 12800000, guid: 04c13e234521e4a57bf16b18b9bde0bc, type: 3}
+  nameSize: 34
+  textSize: 27
+  position: {x: 40, y: 90}
+  sortingOrder: 55
+  textColor: {r: 0.92, g: 0.9, b: 0.86, a: 1}
+  dimTextColor: {r: 0.62, g: 0.6, b: 0.58, a: 1}
+  bandColor: {r: 0.02, g: 0.02, b: 0.03, a: 0.82}
+  portraits:
+  - characterName: "\u0421\u0435\u0440\u0430\u0444\u0438\u043C\u0430"
+    portrait: {fileID: 0}
+    accent: {r: 0.95, g: 0.86, b: 0.58, a: 1}
+  - characterName: "\u042D\u0439\u0434\u0435\u043D"
+    portrait: {fileID: 0}
+    accent: {r: 0.78, g: 0.16, b: 0.16, a: 1}
 --- !u!1 &351019458
 GameObject:
   m_ObjectHideFlags: 0
@@ -2948,68 +2956,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 351019458}
   m_CullTransparentMesh: 1
---- !u!1001 &375375411
-PrefabInstance:
+--- !u!1 &371212610
+GameObject:
   m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 2071099637}
-    m_Modifications:
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -9
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.50712776
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.8618709
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6627422004698636652, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_Name
-      value: Tutorial Enemy 2
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
---- !u!4 &375375412 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-  m_PrefabInstance: {fileID: 375375411}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 371212611}
+  - component: {fileID: 371212612}
+  m_Layer: 0
+  m_Name: "Quest: \u0417\u0430\u0441\u0430\u0434\u0430"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &371212611
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 371212610}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 624366660}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &371212612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 371212610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a3df1a8973734e49b25039d04fd40e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SG.Quest
+  id: ambush
+  title: "\u0417\u0430\u0441\u0430\u0434\u0430"
+  description: "\u0415\u0434\u0432\u0430 \u042D\u0439\u0434\u0435\u043D \u0432\u0437\u044F\u043B \u043C\u0435\u0447, \u0438\u0437-\u0437\u0430 \u0441\u0442\u0435\u043D \u0432\u044B\u0448\u043B\u0438 \u0432\u0440\u0430\u0433\u0438. \u041D\u0443\u0436\u043D\u043E \u043E\u0442\u0431\u0438\u0442\u044C\u0441\u044F \u0432\u043C\u0435\u0441\u0442\u0435 \u0441 \u0421\u0435\u0440\u0430\u0444\u0438\u043C\u043E\u0439. \u041F\u043E\u043C\u043D\u0438\u0442\u0435: \u0435\u0439 \u043D\u0435 \u043D\u0440\u0430\u0432\u0438\u0442\u0441\u044F, \u043A\u043E\u0433\u0434\u0430 \u0432\u044B \u0443\u0431\u0438\u0432\u0430\u0435\u0442\u0435 \u0431\u0435\u0437 \u043D\u0443\u0436\u0434\u044B."
+  mainQuest: 1
+  startOnBegin: 0
+  objectives:
+  - id: defeat
+    text: "\u041F\u043E\u0431\u0435\u0434\u0438\u0442\u0435 \u043D\u0430\u043F\u0430\u0434\u0430\u044E\u0449\u0438\u0445"
+    type: 1
+    key: 
+    target: {fileID: 296805019}
+    reachRadius: 3
+    requiredCount: 1
 --- !u!1 &398385909
 GameObject:
   m_ObjectHideFlags: 0
@@ -3226,7 +3229,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae8d828cd354d6a4184fafa280f190c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SG.SeraphimaVoice
-  barkRunner: {fileID: 1047759235}
+  barkRunner: {fileID: 349890673}
   barkCooldown: 6
   barkChance: 0.5
 --- !u!114 &406092327
@@ -3613,63 +3616,6 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!1 &430072021
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 430072022}
-  - component: {fileID: 430072023}
-  m_Layer: 0
-  m_Name: "Quest: \u0417\u0430\u0441\u0430\u0434\u0430"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &430072022
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 430072021}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 180708602}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &430072023
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 430072021}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a3df1a8973734e49b25039d04fd40e4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SG.Quest
-  id: ambush
-  title: "\u0417\u0430\u0441\u0430\u0434\u0430"
-  description: "\u0415\u0434\u0432\u0430 \u042D\u0439\u0434\u0435\u043D \u0432\u0437\u044F\u043B \u043C\u0435\u0447, \u0438\u0437-\u0437\u0430 \u0441\u0442\u0435\u043D \u0432\u044B\u0448\u043B\u0438 \u0432\u0440\u0430\u0433\u0438. \u041D\u0443\u0436\u043D\u043E \u043E\u0442\u0431\u0438\u0442\u044C\u0441\u044F \u0432\u043C\u0435\u0441\u0442\u0435 \u0441 \u0421\u0435\u0440\u0430\u0444\u0438\u043C\u043E\u0439. \u041F\u043E\u043C\u043D\u0438\u0442\u0435: \u0435\u0439 \u043D\u0435 \u043D\u0440\u0430\u0432\u0438\u0442\u0441\u044F, \u043A\u043E\u0433\u0434\u0430 \u0432\u044B \u0443\u0431\u0438\u0432\u0430\u0435\u0442\u0435 \u0431\u0435\u0437 \u043D\u0443\u0436\u0434\u044B."
-  mainQuest: 1
-  startOnBegin: 0
-  objectives:
-  - id: defeat
-    text: "\u041F\u043E\u0431\u0435\u0434\u0438\u0442\u0435 \u043D\u0430\u043F\u0430\u0434\u0430\u044E\u0449\u0438\u0445"
-    type: 1
-    key: 
-    target: {fileID: 2071099637}
-    reachRadius: 3
-    requiredCount: 1
 --- !u!1 &434166815
 GameObject:
   m_ObjectHideFlags: 0
@@ -5576,6 +5522,77 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 604558800}
   m_CullTransparentMesh: 1
+--- !u!1 &624366659
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 624366660}
+  - component: {fileID: 624366662}
+  - component: {fileID: 624366661}
+  m_Layer: 0
+  m_Name: Quests
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &624366660
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 624366659}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 9622831}
+  - {fileID: 371212611}
+  - {fileID: 2147075263}
+  m_Father: {fileID: 1176887980}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &624366661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 624366659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a948a20e233a7e149ba09babc417b9b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SG.QuestHUD
+  titleFont: {fileID: 12800000, guid: 114a1cc83dea2424a80e97cfa7c8c2f7, type: 3}
+  textFont: {fileID: 12800000, guid: 04c13e234521e4a57bf16b18b9bde0bc, type: 3}
+  accent: {r: 0.95, g: 0.82, b: 0.45, a: 1}
+  textColor: {r: 0.92, g: 0.9, b: 0.86, a: 1}
+  dimColor: {r: 0.58, g: 0.56, b: 0.53, a: 1}
+  sortingOrder: 50
+  compassWidth: 700
+  compassFov: 200
+  notificationSeconds: 3.5
+  journalKey: 24
+--- !u!114 &624366662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 624366659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53378be2f99446d4eaa67b7d7fa5bda6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SG.QuestManager
+  quests: []
 --- !u!1 &628657554
 GameObject:
   m_ObjectHideFlags: 0
@@ -6195,63 +6212,6 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.8
   m_Center: {x: 0, y: 1, z: 0}
---- !u!1 &676911081
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 676911082}
-  - component: {fileID: 676911083}
-  m_Layer: 0
-  m_Name: "Quest: \u041C\u0435\u0447 \u043D\u0430 \u043A\u0440\u0443\u0433\u0435"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &676911082
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 676911081}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 180708602}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &676911083
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 676911081}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a3df1a8973734e49b25039d04fd40e4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SG.Quest
-  id: sword_on_circle
-  title: "\u041C\u0435\u0447 \u043D\u0430 \u043A\u0440\u0443\u0433\u0435"
-  description: "\u0421\u0435\u0440\u0430\u0444\u0438\u043C\u0430 \u0447\u0443\u0432\u0441\u0442\u0432\u0443\u0435\u0442, \u0447\u0442\u043E \u0441\u044E\u0434\u0430 \u043A\u0442\u043E-\u0442\u043E \u0438\u0434\u0451\u0442. \u041D\u0430 \u0441\u0432\u0435\u0442\u044F\u0449\u0435\u043C\u0441\u044F \u043A\u0440\u0443\u0433\u0435 \u043D\u0435\u043F\u043E\u0434\u0430\u043B\u0451\u043A\u0443 \u043B\u0435\u0436\u0438\u0442 \u043C\u0435\u0447. \u0421 \u043D\u0438\u043C \u0431\u0443\u0434\u0435\u0442 \u0441\u043F\u043E\u043A\u043E\u0439\u043D\u0435\u0435."
-  mainQuest: 1
-  startOnBegin: 0
-  objectives:
-  - id: take_sword
-    text: "\u0412\u043E\u0437\u044C\u043C\u0438\u0442\u0435 \u043C\u0435\u0447 \u0441 \u043C\u0430\u0433\u0438\u0447\u0435\u0441\u043A\u043E\u0433\u043E \u043A\u0440\u0443\u0433\u0430"
-    type: 0
-    key: 
-    target: {fileID: 1435192727}
-    reachRadius: 3
-    requiredCount: 1
 --- !u!1 &677875373
 GameObject:
   m_ObjectHideFlags: 0
@@ -8561,6 +8521,68 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 881760552}
   m_CullTransparentMesh: 1
+--- !u!1001 &883767731
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 296805019}
+    m_Modifications:
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.50712776
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.8618709
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6627422004698636652, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_Name
+      value: Tutorial Enemy 2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+--- !u!4 &883767732 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+  m_PrefabInstance: {fileID: 883767731}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &890493250
 GameObject:
   m_ObjectHideFlags: 0
@@ -9633,108 +9655,6 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
---- !u!1 &1047759234
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1047759237}
-  - component: {fileID: 1047759236}
-  - component: {fileID: 1047759235}
-  m_Layer: 0
-  m_Name: Bark Dialogue
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1047759235
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1047759234}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bec29c0a230741bdac901dba8da47ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: YarnSpinner.Unity::Yarn.Unity.DialogueRunner
-  yarnProject: {fileID: 7545569452688597077, guid: 9144d3c1106340b4bbc161195b25334d, type: 3}
-  variableStorage: {fileID: 0}
-  lineProvider: {fileID: 0}
-  saliencyStrategy: 0
-  dialoguePresenters:
-  - {fileID: 1047759236}
-  verboseLogging: 0
-  autoStart: 0
-  startNode: Start
-  runSelectedOptionAsLine: 0
-  allowOptionFallthrough: 1
-  onNodeStart:
-    m_PersistentCalls:
-      m_Calls: []
-  onNodeComplete:
-    m_PersistentCalls:
-      m_Calls: []
-  onDialogueStart:
-    m_PersistentCalls:
-      m_Calls: []
-  onDialogueComplete:
-    m_PersistentCalls:
-      m_Calls: []
-  onUnhandledCommand:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!114 &1047759236
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1047759234}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4fdde894ac62d0a4982bf1fa02addafb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SG.SeraphimaDialoguePresenter
-  autoAdvance: 1
-  autoAdvanceDelay: 1.6
-  lettersPerSecond: 45
-  nameFont: {fileID: 12800000, guid: 114a1cc83dea2424a80e97cfa7c8c2f7, type: 3}
-  textFont: {fileID: 12800000, guid: 04c13e234521e4a57bf16b18b9bde0bc, type: 3}
-  nameSize: 34
-  textSize: 27
-  position: {x: 40, y: 90}
-  sortingOrder: 55
-  textColor: {r: 0.92, g: 0.9, b: 0.86, a: 1}
-  dimTextColor: {r: 0.62, g: 0.6, b: 0.58, a: 1}
-  bandColor: {r: 0.02, g: 0.02, b: 0.03, a: 0.82}
-  portraits:
-  - characterName: "\u0421\u0435\u0440\u0430\u0444\u0438\u043C\u0430"
-    portrait: {fileID: 0}
-    accent: {r: 0.95, g: 0.86, b: 0.58, a: 1}
-  - characterName: "\u042D\u0439\u0434\u0435\u043D"
-    portrait: {fileID: 0}
-    accent: {r: 0.78, g: 0.16, b: 0.16, a: 1}
---- !u!4 &1047759237
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1047759234}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1152482904}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1068736672
 GameObject:
   m_ObjectHideFlags: 0
@@ -9941,6 +9861,68 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SG.UIBossHealthBar
   bossName: {fileID: 0}
   slider: {fileID: 0}
+--- !u!1001 &1084128058
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 296805019}
+    m_Modifications:
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.35172665
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.93610275
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6627422004698636652, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+      propertyPath: m_Name
+      value: Tutorial Enemy 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+--- !u!4 &1084128059 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
+  m_PrefabInstance: {fileID: 1084128058}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1091655288
 GameObject:
   m_ObjectHideFlags: 0
@@ -10764,7 +10746,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1144895582}
   m_CullTransparentMesh: 1
---- !u!1 &1152482900
+--- !u!1 &1176887977
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -10772,10 +10754,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1152482904}
-  - component: {fileID: 1152482903}
-  - component: {fileID: 1152482902}
-  - component: {fileID: 1152482901}
+  - component: {fileID: 1176887980}
+  - component: {fileID: 1176887979}
+  - component: {fileID: 1176887978}
   m_Layer: 0
   m_Name: Seraphima Systems
   m_TagString: Untagged
@@ -10783,13 +10764,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1152482901
+--- !u!114 &1176887978
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1152482900}
+  m_GameObject: {fileID: 1176887977}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4fd0f22ec56d498459853777721cfb73, type: 3}
@@ -10801,123 +10782,42 @@ MonoBehaviour:
   font: {fileID: 12800000, guid: 114a1cc83dea2424a80e97cfa7c8c2f7, type: 3}
   deathText: "\u0412\u042B \u041F\u041E\u0413\u0418\u0411\u041B\u0418"
   deathColor: {r: 0.62, g: 0.08, b: 0.06, a: 1}
---- !u!114 &1152482902
+--- !u!114 &1176887979
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1152482900}
+  m_GameObject: {fileID: 1176887977}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe9650bdb7cb197498372a0274d5c7dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SG.SeraphimaStory
-  storyRunner: {fileID: 326387704}
-  tutorialEnemies: {fileID: 2071099636}
+  storyRunner: {fileID: 1284321727}
+  tutorialEnemies: {fileID: 296805018}
   meetingNode: CrashSite_Meeting
   afterFightNode: AfterFight
   startDelay: 1.5
---- !u!114 &1152482903
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1152482900}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13881d8772bcc544aaed0434e41451f9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SG.SeraphimaDebugHUD
-  aiden: {fileID: 41717931}
-  energy: {fileID: 406092329}
-  brain: {fileID: 406092327}
-  style: {fileID: 41717934}
-  relationship: {fileID: 406092325}
-  commander: {fileID: 41717933}
-  visible: 1
---- !u!4 &1152482904
+--- !u!4 &1176887980
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1152482900}
+  m_GameObject: {fileID: 1176887977}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2071099637}
-  - {fileID: 326387706}
-  - {fileID: 1047759237}
-  - {fileID: 180708602}
+  - {fileID: 296805019}
+  - {fileID: 1284321729}
+  - {fileID: 349890672}
+  - {fileID: 624366660}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1163726589
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 2071099637}
-    m_Modifications:
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -7
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.35172665
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.93610275
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6627422004698636652, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-      propertyPath: m_Name
-      value: Tutorial Enemy 1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
---- !u!4 &1163726590 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5406431215831455861, guid: 3c6ea589468ce42a6a454df38907081d, type: 3}
-  m_PrefabInstance: {fileID: 1163726589}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1179222067
 GameObject:
   m_ObjectHideFlags: 0
@@ -11594,6 +11494,108 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1269656556}
   m_CullTransparentMesh: 1
+--- !u!1 &1284321726
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1284321729}
+  - component: {fileID: 1284321728}
+  - component: {fileID: 1284321727}
+  m_Layer: 0
+  m_Name: Story Dialogue
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1284321727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1284321726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bec29c0a230741bdac901dba8da47ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: YarnSpinner.Unity::Yarn.Unity.DialogueRunner
+  yarnProject: {fileID: 7545569452688597077, guid: 9144d3c1106340b4bbc161195b25334d, type: 3}
+  variableStorage: {fileID: 0}
+  lineProvider: {fileID: 0}
+  saliencyStrategy: 0
+  dialoguePresenters:
+  - {fileID: 1284321728}
+  verboseLogging: 0
+  autoStart: 0
+  startNode: Start
+  runSelectedOptionAsLine: 0
+  allowOptionFallthrough: 1
+  onNodeStart:
+    m_PersistentCalls:
+      m_Calls: []
+  onNodeComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  onDialogueStart:
+    m_PersistentCalls:
+      m_Calls: []
+  onDialogueComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  onUnhandledCommand:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1284321728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1284321726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fdde894ac62d0a4982bf1fa02addafb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SG.SeraphimaDialoguePresenter
+  autoAdvance: 0
+  autoAdvanceDelay: 1.6
+  lettersPerSecond: 45
+  nameFont: {fileID: 12800000, guid: 114a1cc83dea2424a80e97cfa7c8c2f7, type: 3}
+  textFont: {fileID: 12800000, guid: 04c13e234521e4a57bf16b18b9bde0bc, type: 3}
+  nameSize: 34
+  textSize: 27
+  position: {x: 40, y: 90}
+  sortingOrder: 60
+  textColor: {r: 0.92, g: 0.9, b: 0.86, a: 1}
+  dimTextColor: {r: 0.62, g: 0.6, b: 0.58, a: 1}
+  bandColor: {r: 0.02, g: 0.02, b: 0.03, a: 0.82}
+  portraits:
+  - characterName: "\u0421\u0435\u0440\u0430\u0444\u0438\u043C\u0430"
+    portrait: {fileID: 0}
+    accent: {r: 0.95, g: 0.86, b: 0.58, a: 1}
+  - characterName: "\u042D\u0439\u0434\u0435\u043D"
+    portrait: {fileID: 0}
+    accent: {r: 0.78, g: 0.16, b: 0.16, a: 1}
+--- !u!4 &1284321729
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1284321726}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1176887980}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1302088912
 GameObject:
   m_ObjectHideFlags: 0
@@ -18386,68 +18388,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1894366812}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1912542150
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1912542151}
-  - component: {fileID: 1912542152}
-  m_Layer: 0
-  m_Name: 'Event: Ambush After Sword'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1912542151
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1912542150}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 180708602}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1912542152
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1912542150}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: db74557fcea22b24784647703dc1c3d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SG.WorldEvent
-  trigger: 3
-  key: sword_on_circle
-  areaRadius: 4
-  delay: 1.2
-  once: 1
-  notificationHeader: 
-  notificationText: 
-  barkNode: Seraphima_SwordTaken
-  storyNode: 
-  trustDelta: 0
-  startCombatTutorial: 1
-  activate: []
-  deactivate: []
-  startQuest: ambush
-  raiseEvent: 
-  onTriggered:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &1919830412
 GameObject:
   m_ObjectHideFlags: 0
@@ -19722,39 +19662,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &2071099636
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2071099637}
-  m_Layer: 0
-  m_Name: Seraphima Tutorial Enemies
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &2071099637
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2071099636}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1163726590}
-  - {fileID: 375375412}
-  m_Father: {fileID: 1152482904}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2075162654
 GameObject:
   m_ObjectHideFlags: 0
@@ -20983,6 +20890,68 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2143403146}
   m_CullTransparentMesh: 1
+--- !u!1 &2147075262
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2147075263}
+  - component: {fileID: 2147075264}
+  m_Layer: 0
+  m_Name: 'Event: Ambush After Sword'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2147075263
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2147075262}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 624366660}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2147075264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2147075262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db74557fcea22b24784647703dc1c3d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SG.WorldEvent
+  trigger: 3
+  key: sword_on_circle
+  areaRadius: 4
+  delay: 1.2
+  once: 1
+  notificationHeader: 
+  notificationText: 
+  barkNode: Seraphima_SwordTaken
+  storyNode: 
+  trustDelta: 0
+  startCombatTutorial: 1
+  activate: []
+  deactivate: []
+  startQuest: ambush
+  raiseEvent: 
+  onTriggered:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -20999,4 +20968,4 @@ SceneRoots:
   - {fileID: 406092321}
   - {fileID: 11141725}
   - {fileID: 1939548340}
-  - {fileID: 1152482904}
+  - {fileID: 1176887980}
