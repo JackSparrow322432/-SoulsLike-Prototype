@@ -21,8 +21,6 @@ namespace SG {
         InputHandler inputHandler;
         bool meetingStarted, combatStarted, afterFightStarted;
         bool wasRunning;
-        CursorLockMode savedLock;
-        bool savedVisible;
 
         void Awake()
         {
@@ -74,19 +72,6 @@ namespace SG {
                     inputHandler.horizontal = inputHandler.vertical = inputHandler.moveAmount = 0f;
                     inputHandler.mouseX = inputHandler.mouseY = 0f;
                 }
-            }
-
-            if (on)
-            {
-                savedLock = Cursor.lockState;
-                savedVisible = Cursor.visible;
-                Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = true;
-            }
-            else
-            {
-                Cursor.lockState = savedLock;
-                Cursor.visible = savedVisible;
             }
         }
 
