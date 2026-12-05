@@ -29,6 +29,8 @@ namespace SG {
         public bool autoAdvance;
         [Tooltip("Показывать варианты ответа. Выключено — только реплики (выбирается первый доступный вариант)")]
         public bool showChoices;
+        [Tooltip("Окно реплики по центру экрана (как субтитры); выключено — слева")]
+        public bool centered;
         public float autoAdvanceDelay = 1.6f;
         [Tooltip("Букв в секунду (0 — сразу весь текст)")]
         public float lettersPerSecond = 45f;
@@ -44,6 +46,18 @@ namespace SG {
         public Color textColor = new Color(0.92f, 0.90f, 0.86f);
         public Color dimTextColor = new Color(0.62f, 0.60f, 0.58f);
         public Color bandColor = new Color(0.02f, 0.02f, 0.03f, 0.82f);
+
+        [System.Serializable]
+        public class VoiceClip
+        {
+            [Tooltip("Метка строки из .yarn без «line:», например dm_01")]
+            public string lineId = "";
+            public AudioClip? clip;
+        }
+
+        [Header("Озвучка (по меткам #line)")]
+        public List<VoiceClip> voiceClips = new List<VoiceClip>();
+        [Range(0f, 1f)] public float voiceVolume = 1f;
 
         [Header("Портреты (по имени из .yarn)")]
         public List<CharacterPortrait> portraits = new List<CharacterPortrait>
@@ -75,6 +89,8 @@ namespace SG {
 
         float targetAlpha;
         float slide;
+        AudioSource? voiceSource;
+        Dictionary<string, AudioClip>? voiceLookup;
 
         class OptionRow
         {
@@ -112,8 +128,8 @@ namespace SG {
             scaler.matchWidthOrHeight = 0.5f;
 
             root = NewRect("Dialogue", canvasGo.transform);
-            root.anchorMin = root.anchorMax = new Vector2(0f, 0.5f);
-            root.pivot = new Vector2(0f, 0.5f);
+            root.anchorMin = root.anchorMax = new Vector2(centered ? 0.5f : 0f, 0.5f);
+            root.pivot = new Vector2(centered ? 0.5f : 0f, 0.5f);
             root.sizeDelta = new Vector2(BandWidth, BandHeight);
             root.anchoredPosition = position;
             group = root.gameObject.AddComponent<CanvasGroup>();
@@ -121,19 +137,22 @@ namespace SG {
             group.interactable = false;
 
             // Полоса: тёмная слева, растворяется вправо
-            Image band = NewImage("Band", root, GradientSprite(), bandColor);
-            Stretch(band.rectTransform, new Vector2(PortraitSize * 0.5f, 6f), new Vector2(0f, -6f));
+            // По центру полоса растворяется к обоим краям
+            float bandLeft = centered ? 0f : PortraitSize * 0.5f;
+            Sprite bandSprite = centered ? CenterFadeSprite() : GradientSprite();
+            Image band = NewImage("Band", root, bandSprite, bandColor);
+            Stretch(band.rectTransform, new Vector2(bandLeft, 6f), new Vector2(0f, -6f));
 
             // Тонкие светлые линии по краям полосы
-            Image top = NewImage("Line Top", root, GradientSprite(), new Color(1f, 1f, 1f, 0.35f));
+            Image top = NewImage("Line Top", root, bandSprite, new Color(1f, 1f, 1f, 0.35f));
             top.rectTransform.anchorMin = new Vector2(0f, 1f);
             top.rectTransform.anchorMax = new Vector2(1f, 1f);
-            top.rectTransform.offsetMin = new Vector2(PortraitSize * 0.5f, -7f);
+            top.rectTransform.offsetMin = new Vector2(bandLeft, -7f);
             top.rectTransform.offsetMax = new Vector2(0f, -6f);
-            Image bottom = NewImage("Line Bottom", root, GradientSprite(), new Color(1f, 1f, 1f, 0.2f));
+            Image bottom = NewImage("Line Bottom", root, bandSprite, new Color(1f, 1f, 1f, 0.2f));
             bottom.rectTransform.anchorMin = new Vector2(0f, 0f);
             bottom.rectTransform.anchorMax = new Vector2(1f, 0f);
-            bottom.rectTransform.offsetMin = new Vector2(PortraitSize * 0.5f, 6f);
+            bottom.rectTransform.offsetMin = new Vector2(bandLeft, 6f);
             bottom.rectTransform.offsetMax = new Vector2(0f, 7f);
 
             // Портрет: рамка, фон, картинка (или буква имени, пока картинки нет)
@@ -141,7 +160,7 @@ namespace SG {
             portraitFrame.rectTransform.anchorMin = portraitFrame.rectTransform.anchorMax = new Vector2(0f, 0.5f);
             portraitFrame.rectTransform.pivot = new Vector2(0f, 0.5f);
             portraitFrame.rectTransform.sizeDelta = new Vector2(PortraitSize, PortraitSize);
-            portraitFrame.rectTransform.anchoredPosition = Vector2.zero;
+            portraitFrame.rectTransform.anchoredPosition = new Vector2(centered ? 40f : 0f, 0f);
 
             portraitBack = NewImage("Portrait Back", portraitFrame.rectTransform, null, new Color(0.07f, 0.06f, 0.07f, 1f));
             Stretch(portraitBack.rectTransform, new Vector2(3f, 3f), new Vector2(-3f, -3f));
@@ -161,24 +180,25 @@ namespace SG {
             accentDiamond.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 45f);
 
             // Имя и линия под ним
-            nameText = NewText("Name", root, nameFont!, nameSize, Color.white, TextAnchor.LowerLeft);
-            nameText.rectTransform.anchorMin = nameText.rectTransform.anchorMax = new Vector2(0f, 1f);
-            nameText.rectTransform.pivot = new Vector2(0f, 1f);
-            nameText.rectTransform.sizeDelta = new Vector2(BandWidth - TextLeft, 46f);
-            nameText.rectTransform.anchoredPosition = new Vector2(TextLeft, -10f);
+            float side = centered ? 0.5f : 0f;
+            nameText = NewText("Name", root, nameFont!, nameSize, Color.white, centered ? TextAnchor.LowerCenter : TextAnchor.LowerLeft);
+            nameText.rectTransform.anchorMin = nameText.rectTransform.anchorMax = new Vector2(side, 1f);
+            nameText.rectTransform.pivot = new Vector2(side, 1f);
+            nameText.rectTransform.sizeDelta = new Vector2(centered ? BandWidth - TextLeft * 2f : BandWidth - TextLeft, 46f);
+            nameText.rectTransform.anchoredPosition = new Vector2(centered ? 0f : TextLeft, -10f);
 
-            nameLine = NewImage("Name Line", root, GradientSprite(), Color.white);
-            nameLine.rectTransform.anchorMin = nameLine.rectTransform.anchorMax = new Vector2(0f, 1f);
-            nameLine.rectTransform.pivot = new Vector2(0f, 1f);
+            nameLine = NewImage("Name Line", root, centered ? CenterFadeSprite() : GradientSprite(), Color.white);
+            nameLine.rectTransform.anchorMin = nameLine.rectTransform.anchorMax = new Vector2(side, 1f);
+            nameLine.rectTransform.pivot = new Vector2(side, 1f);
             nameLine.rectTransform.sizeDelta = new Vector2(420f, 2f);
-            nameLine.rectTransform.anchoredPosition = new Vector2(TextLeft - 4f, -58f);
+            nameLine.rectTransform.anchoredPosition = new Vector2(centered ? 0f : TextLeft - 4f, -58f);
 
             // Текст реплики
-            bodyText = NewText("Text", root, textFont!, textSize, textColor, TextAnchor.UpperLeft);
+            bodyText = NewText("Text", root, textFont!, textSize, textColor, centered ? TextAnchor.UpperCenter : TextAnchor.UpperLeft);
             bodyText.rectTransform.anchorMin = new Vector2(0f, 0f);
             bodyText.rectTransform.anchorMax = new Vector2(1f, 1f);
             bodyText.rectTransform.offsetMin = new Vector2(TextLeft, 12f);
-            bodyText.rectTransform.offsetMax = new Vector2(-150f, -66f);
+            bodyText.rectTransform.offsetMax = new Vector2(centered ? -TextLeft : -150f, -66f);
             bodyText.horizontalOverflow = HorizontalWrapMode.Wrap;
             bodyText.verticalOverflow = VerticalWrapMode.Overflow;
 
@@ -264,6 +284,7 @@ namespace SG {
             ClearOptions();
             Show();
             SetSpeaker(line.CharacterName);
+            PlayVoice(line.TextID);
 
             string text = line.TextWithoutCharacterName.Text;
             continueMarker.enabled = false;
@@ -315,7 +336,9 @@ namespace SG {
             if (autoAdvance || !showChoices)
                 return available[0];
 
-            Show();
+            // Окно реплики — только если перед выбором уже была реплика (иначе пустая полоса над ответами)
+            if (!string.IsNullOrEmpty(bodyText.text))
+                Show();
             continueMarker.enabled = false;
             ClearOptions();
             for (int i = 0; i < available.Count; i++)
@@ -367,6 +390,7 @@ namespace SG {
                 if (confirmKey || confirmClick)
                 {
                     ClearOptions();
+                    PlayVoice(available[selected].Line.TextID);
                     return available[selected];
                 }
 
@@ -375,6 +399,32 @@ namespace SG {
 
             ClearOptions();
             return null;
+        }
+
+        // ---------- Озвучка ----------
+
+        void PlayVoice(string? textId)
+        {
+            if (voiceClips.Count == 0 || string.IsNullOrEmpty(textId))
+                return;
+            if (voiceLookup == null)
+            {
+                voiceLookup = new Dictionary<string, AudioClip>();
+                foreach (VoiceClip v in voiceClips)
+                    if (v.clip != null && !string.IsNullOrEmpty(v.lineId))
+                        voiceLookup[v.lineId] = v.clip;
+            }
+            if (voiceSource == null)
+            {
+                voiceSource = gameObject.AddComponent<AudioSource>();
+                voiceSource.playOnAwake = false;
+                voiceSource.spatialBlend = 0f;
+            }
+
+            voiceSource.Stop();
+            string id = textId!.StartsWith("line:") ? textId.Substring(5) : textId;
+            if (voiceLookup.TryGetValue(id, out AudioClip clip))
+                voiceSource.PlayOneShot(clip, voiceVolume);
         }
 
         // ---------- Показ ----------
@@ -386,7 +436,7 @@ namespace SG {
 
             group.alpha = Mathf.MoveTowards(group.alpha, targetAlpha, Time.unscaledDeltaTime * 6f);
             slide = Mathf.MoveTowards(slide, targetAlpha > 0f ? 0f : -40f, Time.unscaledDeltaTime * 260f);
-            root.anchoredPosition = position + new Vector2(slide, 0f);
+            root.anchoredPosition = position + (centered ? new Vector2(0f, slide * 0.5f) : new Vector2(slide, 0f));
 
             if (targetAlpha <= 0f && group.alpha <= 0f && root.gameObject.activeSelf)
                 root.gameObject.SetActive(false);

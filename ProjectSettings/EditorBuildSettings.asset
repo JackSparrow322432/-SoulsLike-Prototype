@@ -11,4 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Village.unity
     guid: 5fc0765064362aa4db3978c1f4b7a3d9
+  - enabled: 1
+    path: Assets/_Project/Scenes/Dungeon.unity
+    guid: 708be69c13872534c9f9915a2cc1457e
   m_configObjects: {}
