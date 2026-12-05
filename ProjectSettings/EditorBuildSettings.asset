@@ -14,4 +14,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Dungeon.unity
     guid: 708be69c13872534c9f9915a2cc1457e
+  - enabled: 1
+    path: Assets/LevelsKit/Scenes/LevelsKit_Village.unity
+    guid: 4e33219a0e937894296fef6cdd9988e5
+  - enabled: 1
+    path: Assets/LevelsKit/Scenes/LevelsKit_Dungeon.unity
+    guid: 056b3444b18c2094188ec412f73ab515
   m_configObjects: {}
