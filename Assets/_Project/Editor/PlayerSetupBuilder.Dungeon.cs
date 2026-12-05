@@ -20,6 +20,9 @@ namespace SG
         const string DungeonYarnProjectPath = "Assets/_Project/Gameplay/Dungeon/Dialogue/Dungeon.yarnproject";
         const string DungeonBarksPath = "Assets/_Project/Gameplay/Dungeon/Dialogue/DungeonBarks.json";
         const string DungeonBarkAudioFolder = "Assets/_Project/Gameplay/Dungeon/Audio/Barks";
+        // Своя модель Dungeon Master'а (статичная, без скелета). Если файла нет — гуманоид с костюмом из примитивов
+        const string DungeonMasterModelPath = "Assets/_Project/Art/Models/DungeonMaster/DM.fbx";
+        const float DungeonMasterHeight = 2.0f;
         const string DungeonVoiceFolder = "Assets/_Project/Gameplay/Dungeon/Audio/Voice";
 
         static readonly Vector3 DungeonPlayerStart = new Vector3(0f, 0f, -5.2f);
@@ -185,6 +188,16 @@ namespace SG
                 DecoBlock(door, "Iron Band", new Vector3(0, 0.5f + i * 1f, 0.14f), new Vector3(2.02f, 0.12f, 0.04f), Quaternion.identity, m.iron);
             Deco(door, PrimitiveType.Cylinder, "Ring Handle", new Vector3(0.6f, 1.4f, 0.17f), new Vector3(0.18f, 0.02f, 0.18f), Quaternion.Euler(90, 0, 0), m.iron);
             DecoBlock(door, "Arch", new Vector3(0, 3.15f, 0.05f), new Vector3(2.6f, 0.3f, 0.35f), Quaternion.identity, m.stone);
+
+            // Через эту же дверь можно вернуться в деревню (к спуску в подземелье)
+            GameObject back = new GameObject("Exit To Village (Door)");
+            back.transform.SetParent(door, false);
+            back.transform.localPosition = new Vector3(0f, 0f, 0.6f);
+            LevelPortal backPortal = back.AddComponent<LevelPortal>();
+            backPortal.targetScene = "Village";
+            backPortal.targetSpawn = VillageFromDungeonSpawn;
+            backPortal.radius = 1.1f;
+            backPortal.hint = "Вернуться в деревню";
 
             // Пол: решётка слива и лужи
             Deco(room, PrimitiveType.Cylinder, "Drain", new Vector3(0, 0.01f, -1f), new Vector3(0.9f, 0.01f, 0.9f), Quaternion.identity, m.iron);
@@ -447,6 +460,9 @@ namespace SG
             villager.barkCooldown = 9f;
             villager.barkColor = new Color(0.75f, 0.2f, 0.25f);
 
+            if (UseCustomDungeonMasterModel(dm))
+                return;
+
             Animator animator = dm.GetComponentInChildren<Animator>();
             Transform head = animator.GetBoneTransform(HumanBodyBones.Head);
             Transform neck = animator.GetBoneTransform(HumanBodyBones.Neck) ?? head;
@@ -503,6 +519,45 @@ namespace SG
                     BoneProp(hand, PrimitiveType.Cube, "Key", ring + new Vector3((i - 1) * 0.03f, -0.07f, 0) * s, new Vector3(0.015f, 0.1f, 0.006f) * s,
                         Quaternion.Euler(0, 0, (i - 1) * 15f), m.rust);
             }
+        }
+
+        // Ставит DM.fbx вместо гуманоида: тело гуманоида прячется (коллайдеры, разговор и реплики остаются),
+        // модель масштабируется до DungeonMasterHeight, ставится ногами на пол и по центру капсулы.
+        static bool UseCustomDungeonMasterModel(GameObject npc)
+        {
+            GameObject asset = AssetDatabase.LoadAssetAtPath<GameObject>(DungeonMasterModelPath);
+            if (asset == null)
+                return false;
+
+            foreach (Renderer r in npc.GetComponentsInChildren<Renderer>(true))
+                r.enabled = false;
+
+            GameObject model = (GameObject)PrefabUtility.InstantiatePrefab(asset);
+            model.name = "Dungeon Master Model";
+            model.transform.SetParent(npc.transform, false);
+            model.transform.localPosition = Vector3.zero;
+            model.transform.localRotation = Quaternion.identity;
+            model.transform.localScale = Vector3.one;
+            foreach (Collider c in model.GetComponentsInChildren<Collider>(true))
+                Object.DestroyImmediate(c);
+            foreach (Transform t in model.GetComponentsInChildren<Transform>(true))
+                GameObjectUtility.SetStaticEditorFlags(t.gameObject, 0);
+
+            Renderer[] renderers = model.GetComponentsInChildren<Renderer>(true);
+            if (renderers.Length == 0)
+                return true;
+            Bounds bounds = renderers[0].bounds;
+            foreach (Renderer r in renderers)
+                bounds.Encapsulate(r.bounds);
+            if (bounds.size.y > 0.001f)
+                model.transform.localScale = Vector3.one * (DungeonMasterHeight / bounds.size.y);
+
+            bounds = renderers[0].bounds;
+            foreach (Renderer r in renderers)
+                bounds.Encapsulate(r.bounds);
+            Vector3 offset = npc.transform.position - new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+            model.transform.position += new Vector3(offset.x, offset.y, offset.z);
+            return true;
         }
 
         // Деталь костюма, прикреплённая к кости (двигается вместе с ней; без коллайдера, не статичная)
