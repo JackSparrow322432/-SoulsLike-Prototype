@@ -77,6 +77,19 @@ namespace SG {
                 Debug.LogWarning("CameraHandler: слой \"Environment\" не найден — захват цели будет видеть врагов сквозь стены.");
         }
 
+        // Мгновенно поставить камеру за спину персонажа (переход между уровнями, телепорт)
+        public void SnapBehind(Transform target)
+        {
+            if (target == null)
+                return;
+            cameraFollowVelocity = Vector3.zero;
+            myTransform.position = target.position;
+            leftAndRightAngle = target.eulerAngles.y;
+            upAndDownAngle = 0f;
+            myTransform.rotation = Quaternion.Euler(0f, leftAndRightAngle, 0f);
+            cameraPivotTransform.localRotation = Quaternion.identity;
+        }
+
         //FOLLOW THE PLAYER
         public void FollowTarget(float delta)
         {

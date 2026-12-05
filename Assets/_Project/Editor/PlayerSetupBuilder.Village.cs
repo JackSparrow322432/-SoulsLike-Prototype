@@ -103,6 +103,7 @@ namespace SG
             BuildTrainingGround(env, m);
             BuildForest(env, m);
             BuildLanterns(env, m);
+            BuildDungeonEntrance(env, m);
 
             GameObject player = (GameObject)PrefabUtility.InstantiatePrefab(playerPrefab);
             player.transform.SetPositionAndRotation(VillagePlayerStart, Quaternion.identity);
@@ -251,6 +252,8 @@ namespace SG
             if (InRect(p, -34f, -21f, 0f, 12f)) return false;                         // пруд
             if (InRect(p, 6f, 16f, -26f, -14f)) return false;                         // дом на востоке
             if (InRect(p, -15f, -8f, -17f, -10f)) return false;                       // детская крепость
+            if (InRect(p, -37f, -22f, 15f, 27f)) return false;                       // спуск в подземелье
+            if (InRect(p, -27f, -9f, 18.5f, 22.5f)) return false;                     // тропа к спуску
             if (p.magnitude > 39f) return false;                                      // скалы
             return true;
         }
@@ -820,7 +823,7 @@ namespace SG
             Vector3[] inner =
             {
                 new Vector3(-26, 0, -8), new Vector3(-10, 0, -26), new Vector3(15.5f, 0, -30), new Vector3(-12, 0, 24),
-                new Vector3(14, 0, 4), new Vector3(-27, 0, 22), new Vector3(9, 0, 27), new Vector3(-31, 0, -3),
+                new Vector3(14, 0, 4), new Vector3(-34, 0, 13.5f), new Vector3(9, 0, 27), new Vector3(-31, 0, -3),
             };
             foreach (Vector3 p in inner)
                 Pine(forest, p, Rnd(0.9f, 1.2f), m);
@@ -871,6 +874,75 @@ namespace SG
                 DecoBlock(lantern, "Lamp Cap", new Vector3(side * 0.62f, 2.6f, 0), new Vector3(0.3f, 0.06f, 0.3f), Quaternion.identity, m.iron);
                 PointLight(lantern, "Light", new Vector3(side * 0.62f, 2.3f, 0), new Color(1f, 0.7f, 0.4f), 6f, 1.3f);
             }
+        }
+
+        // ---------- Спуск в подземелье ----------
+
+        // Каменный проём в скальном холме на северо-западе, у тропы от Великого чертога.
+        // Внутри темнота и ступени вниз; подойти вплотную — переход в пыточную (Dungeon, у дубовой двери).
+        // Выход из пыточной (лестница наверх) приводит обратно сюда.
+        static readonly Vector3 DungeonEntrancePosition = new Vector3(-30f, 0f, 21f);
+
+        static void BuildDungeonEntrance(Transform env, VillageMaterials m)
+        {
+            Material darkness = WinterMat("M_Winter_Darkness", Color.black, 0f);
+            Transform root = Group(env, "Dungeon Entrance");
+            root.localPosition = DungeonEntrancePosition;
+            root.localRotation = Quaternion.Euler(0f, 90f, 0f); // проём смотрит на восток, к деревне
+
+            // Скальный холм с вырезанным проходом
+            GameObject left = CreateBlock(root, "Mound Left", new Vector3(-2.7f, 2.1f, -2.2f), new Vector3(3.2f, 4.2f, 6.5f), Quaternion.Euler(0, 4, -3), m.rock);
+            SnowTop(left, 4.2f, m);
+            GameObject right = CreateBlock(root, "Mound Right", new Vector3(2.7f, 2.3f, -2.4f), new Vector3(3.2f, 4.6f, 6.8f), Quaternion.Euler(0, -5, 3), m.rock);
+            SnowTop(right, 4.6f, m);
+            GameObject top = CreateBlock(root, "Mound Top", new Vector3(0f, 4.1f, -2.6f), new Vector3(2.6f, 1.8f, 6.2f), Quaternion.identity, m.rock);
+            SnowTop(top, 1.8f, m);
+            CreateBlock(root, "Mound Back", new Vector3(0f, 2f, -5.4f), new Vector3(8.5f, 4.4f, 1.2f), Quaternion.identity, m.rock);
+
+            // Каменная арка
+            for (int sx = -1; sx <= 1; sx += 2)
+            {
+                CreateBlock(root, "Arch Pillar", new Vector3(sx * 1.3f, 1.45f, 0.75f), new Vector3(0.55f, 2.9f, 0.6f), Quaternion.identity, m.stone);
+                DecoBlock(root, "Pillar Snow", new Vector3(sx * 1.3f, 2.93f, 0.75f), new Vector3(0.6f, 0.08f, 0.65f), Quaternion.identity, m.snow);
+            }
+            CreateBlock(root, "Arch Lintel", new Vector3(0f, 3.15f, 0.75f), new Vector3(3.3f, 0.5f, 0.7f), Quaternion.identity, m.stone);
+            DecoBlock(root, "Lintel Snow", new Vector3(0f, 3.43f, 0.75f), new Vector3(3.35f, 0.1f, 0.75f), Quaternion.identity, m.snow);
+            for (int i = 0; i < 3; i++)
+                DecoBlock(root, "Icicle", new Vector3(-0.8f + i * 0.75f, 2.8f, 1.08f), new Vector3(0.06f, 0.35f, 0.06f), Quaternion.identity, m.ice);
+
+            // Темнота внутри и ступени, уходящие вниз
+            DecoBlock(root, "Darkness Floor", new Vector3(0f, 0.012f, -1.9f), new Vector3(2.1f, 0.01f, 5f), Quaternion.identity, darkness);
+            DecoBlock(root, "Darkness Back", new Vector3(0f, 1.6f, -4.7f), new Vector3(2.1f, 3.2f, 0.1f), Quaternion.identity, darkness);
+            DecoBlock(root, "Darkness Ceiling", new Vector3(0f, 3.0f, -1.9f), new Vector3(2.1f, 0.05f, 5f), Quaternion.identity, darkness);
+            for (int i = 0; i < 4; i++)
+                DecoBlock(root, "Step " + (i + 1), new Vector3(0f, 0.03f, 0.2f - i * 0.55f), new Vector3(2f, 0.05f, 0.08f), Quaternion.identity, m.stone);
+            PointLight(root, "Glow Below", new Vector3(0f, 0.6f, -3.2f), new Color(1f, 0.45f, 0.2f), 4f, 0.8f);
+
+            // Решётка поднята, рядом жаровни и предупреждающая табличка
+            DecoBlock(root, "Raised Grate", new Vector3(0f, 2.75f, 0.42f), new Vector3(2.1f, 0.12f, 0.08f), Quaternion.identity, m.iron);
+            for (int sx = -1; sx <= 1; sx += 2)
+                Brazier(root, new Vector3(sx * 2.2f, 0f, 1.7f), m);
+            Transform sign = Group(root, "Sign");
+            sign.localPosition = new Vector3(-2.9f, 0f, 2.6f);
+            sign.localRotation = Quaternion.Euler(0, 15, 0);
+            CreateBlock(sign, "Post", new Vector3(0, 0.75f, 0), new Vector3(0.12f, 1.5f, 0.12f), Quaternion.identity, m.darkWood);
+            DecoBlock(sign, "Board", new Vector3(0, 1.35f, 0.08f), new Vector3(0.9f, 0.4f, 0.05f), Quaternion.identity, m.wood);
+            DecoBlock(sign, "Board Snow", new Vector3(0, 1.57f, 0.08f), new Vector3(0.92f, 0.05f, 0.07f), Quaternion.identity, m.snow);
+            Deco(sign, PrimitiveType.Sphere, "Skull Mark", new Vector3(0, 1.36f, 0.12f), new Vector3(0.16f, 0.16f, 0.04f), Quaternion.identity, m.snow);
+
+            // Тропа от двора чертога
+            CreateBlock(root, "Path To Entrance", new Vector3(0f, 0.004f, 10.5f), new Vector3(2.2f, 0.01f, 19f), Quaternion.identity, m.path);
+
+            // Переход и точка, где Эйден появится, поднявшись из пыточной
+            GameObject portal = new GameObject("Portal To Dungeon");
+            portal.transform.SetParent(root, false);
+            portal.transform.localPosition = new Vector3(0f, 0f, -0.4f);
+            LevelPortal lp = portal.AddComponent<LevelPortal>();
+            lp.targetScene = "Dungeon";
+            lp.targetSpawn = DungeonFromVillageSpawn;
+            lp.radius = 1.3f;
+            lp.hint = "Спуститься в подземелье";
+            SpawnPoint(root, VillageFromDungeonSpawn, root.TransformPoint(new Vector3(0f, 0f, 4.2f)), 90f);
         }
 
         // ---------- Частицы: снег, огонь, дым ----------

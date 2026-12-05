@@ -1,8 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 using Yarn.Unity;
 
 namespace SG {
@@ -10,7 +8,8 @@ namespace SG {
     //   <<pull_lever>>  — рычаг опускается, цепи раскачиваются и звенят
     //   <<give_torch>>  — Эйден берёт факел в левую руку (щит убирается)
     //   <<open_way>>    — решётка выхода из зала поднимается
-    // В конце коридора (у решётки налево, лестница наверх) — выход: затемнение и переход в деревню.
+    // Выход в деревню (в конце коридора, у лестницы наверх) — LevelPortal. При возвращении в пыточную
+    // переменные Yarn восстанавливает LevelTravel, а здесь по ним возвращается обстановка: рычаг, решётка, факел.
     public class DungeonScene : MonoBehaviour
     {
         public DialogueRunner runner;
@@ -19,17 +18,11 @@ namespace SG {
         public float exitGateRise = 3.6f;
         public List<Transform> chains = new List<Transform>();
         public AudioClip chainsSound;
-        public Transform exitPoint;
-        public float exitRadius = 1.6f;
-        public string exitScene = "Village";
         public Material torchFireMaterial;
-        public string exitHint = "Наверх, к людям";
 
-        bool leverPulled, gateOpen, leaving;
+        bool leverPulled, gateOpen;
         float chainSwing;
         Transform player;
-        Image fade;
-        Text hint;
 
         void Awake()
         {
@@ -39,32 +32,51 @@ namespace SG {
                 runner.AddCommandHandler("give_torch", GiveTorch);
                 runner.AddCommandHandler("open_way", OpenWay);
             }
-            BuildOverlay();
+        }
+
+        // Переменные Yarn уже восстановлены (sceneLoaded идёт до Start)
+        void Start()
+        {
+            FindPlayer();
+            if (runner == null)
+                return;
+            var storage = runner.VariableStorage;
+            if (storage.TryGetValue("$dm_lever", out bool lever) && lever && this.lever != null)
+            {
+                leverPulled = true;
+                this.lever.localRotation = Quaternion.Euler(70f, 0f, 0f);
+            }
+            if (storage.TryGetValue("$dm_done", out bool done) && done)
+            {
+                if (exitGate != null && !gateOpen)
+                {
+                    gateOpen = true;
+                    exitGate.localPosition += Vector3.up * exitGateRise;
+                }
+                if (!(storage.TryGetValue("$dm_torch_refused", out bool refused) && refused))
+                    GiveTorch();
+            }
+        }
+
+        void FindPlayer()
+        {
+            if (player != null)
+                return;
+            PlayerManager pm = FindFirstObjectByType<PlayerManager>();
+            if (pm != null)
+                player = pm.transform;
         }
 
         void Update()
         {
-            if (player == null)
-            {
-                PlayerManager pm = FindFirstObjectByType<PlayerManager>();
-                if (pm != null)
-                    player = pm.transform;
-            }
+            FindPlayer();
 
             // Цепи качаются и затухают
             chainSwing = Mathf.MoveTowards(chainSwing, 0f, Time.deltaTime * 0.25f);
             for (int i = 0; i < chains.Count; i++)
                 if (chains[i] != null)
                     chains[i].localRotation = Quaternion.Euler(
-                        Mathf.Sin(Time.time * 3.1f + i) * 14f * chainSwing, 0f, Mathf.Cos(Time.time * 2.7f + i * 1.7f) * 10f * chainSwing);
-
-            if (player == null || exitPoint == null || leaving)
-                return;
-            float distance = Vector3.Distance(player.position, exitPoint.position);
-            hint.enabled = distance < exitRadius * 3f;
-            if (distance < exitRadius)
-                StartCoroutine(Leave());
-        }
+                        Mathf.Sin(Time.time * 3.1f + i) * 14f * chainSwing, 0f, Mathf.Cos(Time.time * 2.7f + i * 1.7f) * 10f * chainSwing);        }
 
         void PullLever()
         {
@@ -89,6 +101,7 @@ namespace SG {
 
         void GiveTorch()
         {
+            FindPlayer();
             if (player == null)
                 return;
             Animator animator = player.GetComponentInChildren<Animator>();
@@ -146,21 +159,6 @@ namespace SG {
             flame.AddComponent<FlickerLight>();
         }
 
-        IEnumerator Leave()
-        {
-            leaving = true;
-            InputHandler input = player.GetComponent<InputHandler>();
-            if (input != null)
-                input.enabled = false;
-            for (float t = 0f; t < 1f; t += Time.deltaTime / 1.2f)
-            {
-                fade.color = new Color(0f, 0f, 0f, t);
-                yield return null;
-            }
-            fade.color = Color.black;
-            SceneManager.LoadScene(exitScene);
-        }
-
         static IEnumerator Rotate(Transform target, Quaternion to, float time)
         {
             Quaternion from = target.localRotation;
@@ -181,42 +179,6 @@ namespace SG {
                 yield return null;
             }
             target.localPosition = to;
-        }
-
-        void BuildOverlay()
-        {
-            GameObject canvasGo = new GameObject("Dungeon Overlay", typeof(RectTransform));
-            canvasGo.transform.SetParent(transform, false);
-            Canvas canvas = canvasGo.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 90;
-            CanvasScaler scaler = canvasGo.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920, 1080);
-
-            GameObject hintGo = new GameObject("Exit Hint", typeof(RectTransform));
-            hintGo.transform.SetParent(canvasGo.transform, false);
-            hint = hintGo.AddComponent<Text>();
-            hint.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            hint.fontSize = 30;
-            hint.alignment = TextAnchor.MiddleCenter;
-            hint.color = new Color(0.95f, 0.9f, 0.8f);
-            hint.text = exitHint;
-            hint.raycastTarget = false;
-            RectTransform hr = hint.rectTransform;
-            hr.anchorMin = hr.anchorMax = new Vector2(0.5f, 0.3f);
-            hr.sizeDelta = new Vector2(800f, 60f);
-            hint.enabled = false;
-
-            GameObject fadeGo = new GameObject("Fade", typeof(RectTransform));
-            fadeGo.transform.SetParent(canvasGo.transform, false);
-            fade = fadeGo.AddComponent<Image>();
-            fade.color = new Color(0f, 0f, 0f, 0f);
-            fade.raycastTarget = false;
-            RectTransform fr = fade.rectTransform;
-            fr.anchorMin = Vector2.zero;
-            fr.anchorMax = Vector2.one;
-            fr.offsetMin = fr.offsetMax = Vector2.zero;
         }
     }
 }

@@ -23,6 +23,9 @@ namespace SG
         const string DungeonVoiceFolder = "Assets/_Project/Gameplay/Dungeon/Audio/Voice";
 
         static readonly Vector3 DungeonPlayerStart = new Vector3(0f, 0f, -5.2f);
+        // Id точек появления: вход из деревни в пыточную и выход из пыточной в деревню
+        const string DungeonFromVillageSpawn = "from_village";
+        const string VillageFromDungeonSpawn = "from_dungeon";
 
         const float RoomHalfX = 8f, RoomHalfZ = 7f, RoomHeight = 6f, Wall = 1f;
         const float CorridorHalf = 1.75f, CorridorHeight = 4f, CorridorEndZ = 26f;
@@ -72,6 +75,8 @@ namespace SG
 
             GameObject player = (GameObject)PrefabUtility.InstantiatePrefab(playerPrefab);
             player.transform.SetPositionAndRotation(DungeonPlayerStart, Quaternion.identity);
+            // Сюда приводит спуск из деревни: у дубовой двери, лицом к Dungeon Master'у
+            SpawnPoint(env, DungeonFromVillageSpawn, DungeonPlayerStart, 0f);
             PrefabUtility.InstantiatePrefab(cameraPrefab);
 
             // Диалоги: тот же движок, что в деревне (окно по центру, выбор ответа, реплики сбоку)
@@ -230,9 +235,15 @@ namespace SG
             Light day = PointLight(corridor, "Daylight From Above", new Vector3(-13.5f, 3.6f, sideMid), new Color(0.75f, 0.85f, 1f), 9f, 2.4f);
             day.shadows = LightShadows.Soft;
 
-            GameObject exit = new GameObject("Exit Point");
+            // Выход наверх, в деревню: Эйден выходит из погреба у Великого чертога
+            GameObject exit = new GameObject("Exit To Village");
             exit.transform.SetParent(corridor, false);
             exit.transform.localPosition = new Vector3(-10.8f, 0f, sideMid);
+            LevelPortal portal = exit.AddComponent<LevelPortal>();
+            portal.targetScene = "Village";
+            portal.targetSpawn = VillageFromDungeonSpawn;
+            portal.radius = 1.6f;
+            portal.hint = "Наверх, в деревню";
         }
 
         // Решётка: вертикальные и горизонтальные прутья, один коллайдер
@@ -257,7 +268,6 @@ namespace SG
             GameObject logicGo = new GameObject("Dungeon Logic");
             DungeonScene logic = logicGo.AddComponent<DungeonScene>();
             logic.torchFireMaterial = ParticleMat("M_Winter_FX_Fire", Color.white, true);
-            logic.exitPoint = env.Find("Corridors/Exit Point");
 
             // Решётка из зала в коридор: поднимется после разговора
             Transform gate = Group(props, "Exit Gate");
@@ -509,6 +519,14 @@ namespace SG
         }
 
         // Подвижные части (решётка, рычаг, цепи) не должны попадать в статический батчинг
+        static void SpawnPoint(Transform parent, string id, Vector3 position, float yaw)
+        {
+            GameObject go = new GameObject("Spawn: " + id);
+            go.transform.SetParent(parent, false);
+            go.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
+            go.AddComponent<LevelSpawnPoint>().id = id;
+        }
+
         static void MakeDynamic(Transform root)
         {
             foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
