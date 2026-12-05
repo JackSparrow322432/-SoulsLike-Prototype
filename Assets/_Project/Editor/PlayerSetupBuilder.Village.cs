@@ -346,6 +346,8 @@ namespace SG
                 Portrait("Мила", new Color(0.95f, 0.6f, 0.7f)),
                 Portrait("Тим", new Color(0.5f, 0.8f, 0.45f)),
                 Portrait("Королева", new Color(0.95f, 0.78f, 0.3f)),
+                Portrait("Сестра", new Color(0.82f, 0.86f, 0.95f)),
+                Portrait("Голос договора", new Color(0.45f, 0.2f, 0.65f)),
                 Portrait("Наставник Ольгерд", new Color(0.7f, 0.7f, 0.7f)),
             };
             EditorUtility.SetDirty(presenter);
@@ -398,6 +400,10 @@ namespace SG
             GameObject queen = Villager(root, controller, "Королева", "Queen", "Queen", new Vector3(0f, 0.5f, 25.6f), 180f, 1.02f,
                 new Color(0.55f, 0.1f, 0.16f));
             Hat(queen, PrimitiveType.Cylinder, new Vector3(0.22f, 0.07f, 0.22f), 0.1f, m.gold);
+
+            GameObject sister = Villager(root, controller, "Сестра", "Sister", "Sister", new Vector3(-6f, 0f, 20.5f), 60f, 0.96f,
+                new Color(0.8f, 0.82f, 0.9f));
+            Hat(sister, PrimitiveType.Cylinder, new Vector3(0.2f, 0.02f, 0.2f), 0.06f, m.stone);
 
             GameObject mentor = Villager(root, controller, "Наставник Ольгерд", "Mentor", "Mentor", new Vector3(17.5f, 0, 19f), 225f, 1.05f,
                 new Color(0.3f, 0.3f, 0.32f));
